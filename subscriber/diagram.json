@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "KHALIL ALVES MOTTA",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -72.1,
+      "left": -149,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "lcd1",
+      "top": -383.2,
+      "left": -19.5,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:D5", "lcd1:CS", "blue", [] ],
+    [ "esp:D2", "lcd1:D/C", "green", [] ],
+    [ "esp:D23", "lcd1:MOSI", "yellow", [] ],
+    [ "esp:D18", "lcd1:SCK", "purple", [] ],
+    [ "esp:D19", "lcd1:MISO", "brown", [] ],
+    [ "esp:3V3", "lcd1:VCC", "red", [] ],
+    [ "esp:GND.1", "lcd1:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}

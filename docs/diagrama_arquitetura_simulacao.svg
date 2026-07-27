@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="760" viewBox="0 0 1900 760">
+  <defs>
+    <marker id="arrow" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L13,6.5 L0,13 z" fill="#b7b7b7"/>
+    </marker>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 42px; font-weight: 700; fill: #111; }
+      .box-title { font-family: Arial, sans-serif; font-size: 32px; font-weight: 700; fill: #fff; }
+      .box-text { font-family: Arial, sans-serif; font-size: 26px; fill: #fff; }
+      .label { font-family: Arial, sans-serif; font-size: 25px; font-weight: 700; fill: #333; }
+      .topics { font-family: Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #333; }
+      .note { font-family: Arial, sans-serif; font-size: 22px; fill: #555; }
+    </style>
+  </defs>
+
+  <rect width="1900" height="760" fill="#fff"/>
+  <text x="950" y="58" text-anchor="middle" class="title">Arquitetura da simulação MQTT</text>
+
+  <!-- Top row -->
+  <rect x="70" y="145" width="350" height="185" rx="10" fill="#202020"/>
+  <text x="245" y="198" text-anchor="middle" class="box-title">Sensores no Wokwi</text>
+  <text x="245" y="244" text-anchor="middle" class="box-text">DHT22: temperatura e umidade</text>
+  <text x="245" y="286" text-anchor="middle" class="box-text">MQ2: estado SAFE/UNSAFE</text>
+
+  <rect x="650" y="145" width="350" height="185" rx="10" fill="#202020"/>
+  <text x="825" y="198" text-anchor="middle" class="box-title">ESP32 Publisher</text>
+  <text x="825" y="244" text-anchor="middle" class="box-text">lê e publica os dados</text>
+  <text x="825" y="286" text-anchor="middle" class="box-text">intervalo de 5 segundos</text>
+
+  <rect x="1230" y="145" width="350" height="185" rx="10" fill="#202020"/>
+  <text x="1405" y="198" text-anchor="middle" class="box-title">HiveMQ Cloud</text>
+  <text x="1405" y="244" text-anchor="middle" class="box-text">Broker MQTT</text>
+  <text x="1405" y="286" text-anchor="middle" class="box-text">autenticação e roteamento</text>
+
+  <!-- Top arrows -->
+  <line x1="420" y1="238" x2="640" y2="238" stroke="#b7b7b7" stroke-width="7" marker-end="url(#arrow)"/>
+  <text x="530" y="207" text-anchor="middle" class="label">GPIO</text>
+
+  <line x1="1000" y1="238" x2="1220" y2="238" stroke="#b7b7b7" stroke-width="7" marker-end="url(#arrow)"/>
+  <text x="1110" y="191" text-anchor="middle" class="label">MQTT sobre TLS</text>
+  <text x="1110" y="222" text-anchor="middle" class="label">porta 8883</text>
+
+  <!-- Down arrow -->
+  <line x1="1405" y1="330" x2="1405" y2="426" stroke="#b7b7b7" stroke-width="7" marker-end="url(#arrow)"/>
+  <text x="1450" y="380" class="label">assinaturas</text>
+
+  <!-- Bottom row -->
+  <rect x="1130" y="445" width="350" height="175" rx="10" fill="#202020"/>
+  <text x="1305" y="498" text-anchor="middle" class="box-title">ESP32 Subscriber</text>
+  <text x="1305" y="544" text-anchor="middle" class="box-text">recebe as mensagens</text>
+  <text x="1305" y="586" text-anchor="middle" class="box-text">e executa o callback</text>
+
+  <rect x="1580" y="445" width="245" height="175" rx="10" fill="#202020"/>
+  <text x="1702" y="498" text-anchor="middle" class="box-title">ILI9341</text>
+  <text x="1702" y="544" text-anchor="middle" class="box-text">exibe os valores</text>
+  <text x="1702" y="586" text-anchor="middle" class="box-text">ao usuário</text>
+
+  <line x1="1480" y1="532" x2="1570" y2="532" stroke="#b7b7b7" stroke-width="7" marker-end="url(#arrow)"/>
+  <text x="1525" y="503" text-anchor="middle" class="label">SPI</text>
+
+  <!-- Topics panel -->
+  <rect x="115" y="455" width="760" height="150" rx="12" fill="#f2f2f2" stroke="#b7b7b7" stroke-width="2"/>
+  <text x="495" y="497" text-anchor="middle" class="topics">Tópicos publicados e assinados</text>
+  <text x="495" y="541" text-anchor="middle" class="topics">INF01/temp   •   INF01/umid   •   INF01/co2</text>
+  <text x="495" y="582" text-anchor="middle" class="note">QoS 0, mensagens não retidas e payloads textuais</text>
+
+  <text x="950" y="700" text-anchor="middle" class="note">Os dois ESP32 são executados em projetos separados do Wokwi e não mantêm comunicação direta entre si.</text>
+</svg>

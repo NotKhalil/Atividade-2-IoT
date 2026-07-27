@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "KHALIL ALVES MOTTA",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -38.4,
+      "left": -4.76,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": 79.5,
+      "left": -185,
+      "attrs": { "threshold": "4.593" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -162.9,
+      "left": 177,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "gas1:VCC", "esp:5V", "red", [ "v-0.9", "h19.2", "v76.8" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-192.15" ] ],
+    [ "dht1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:18", "green", [ "v0" ] ],
+    [ "gas1:DOUT", "esp:27", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
